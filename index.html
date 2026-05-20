@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Admin Panel | Service Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <div class="admin-header">
+        <div class="title-section">
+          <h1>⚙️ Service Manager</h1>
+          <p>Full CRUD operation · Manage services seamlessly</p>
+        </div>
+        <button class="btn-primary" id="openAddModalBtn">
+          ➕ Add New Service
+        </button>
+      </div>
+      <div id="servicesContainer" class="services-grid">
+        <!-- dynamic cards will appear here -->
+        <div class="empty-state">Loading services...</div>
+      </div>
+    </div>
+
+    <!-- Modal for create / edit -->
+    <div id="serviceModal" class="modal">
+      <div class="modal-content">
+        <h2 id="modalTitle">Add Service</h2>
+        <form id="serviceForm">
+          <input type="hidden" id="serviceId" value="" />
+          <div class="form-group">
+            <label>Title *</label>
+            <input
+              type="text"
+              id="title"
+              placeholder="e.g., Web Development"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="category" required>
+              <option value="">Select category</option>
+              <option value="Development">Development</option>
+              <option value="Design">Design</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Consulting">Consulting</option>
+              <option value="Support">Support</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description *</label>
+            <textarea
+              id="description"
+              placeholder="Detailed service information..."
+              required
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label>Image URL</label>
+            <input
+              type="url"
+              id="image_url"
+              placeholder="https://picsum.photos/id/1015/400/200"
+            />
+            <small style="color: #64748b">Leave empty to use placeholder</small>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-outline" id="closeModalBtn">
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="btn-primary"
+              style="background: #3b82f6"
+            >
+              Save Service
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
